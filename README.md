@@ -2,7 +2,7 @@
 
 Send anything to a Telegram bot: text, photo, voice note, video, PDF, Word or Excel. It lands in an Obsidian vault as a structured Markdown note, together with the original file.
 
-> Companion project: [Ask My Note](../ask-my-note) is the retrieval side that answers questions over the notes this workflow writes. Both share the `Catatan ke Vector Store` ingest sub-workflow.
+> Companion project: [Ask My Note](https://github.com/anpabeltj/ask-my-note) is the retrieval side that answers questions over the notes this workflow writes. Both share the `Catatan ke Vector Store` ingest sub-workflow.
 
 ## Problem
 
@@ -17,7 +17,7 @@ Notes arrive in whatever form is at hand: a photo of a slide, a voice memo on th
 3. Each media branch downloads the file from Telegram, converts it to base64 in a Code node, and posts it to the Gemini API with a prompt that asks for JSON: `{judul, isi, tags}`. Voice notes additionally return a verbatim `transkrip`.
 4. **Siapkan File** builds the Markdown: YAML frontmatter, an `![[attachment]]` embed, the body, the tags as a YAML list, and the note filename `YYYY-MM-DD_Title`.
 5. **Read/Write Files from Disk** writes the note to `/vault/2nd-brain/notes` and the original media to `/vault/2nd-brain/lampiran`.
-6. **Send a text message** confirms to the user, then the ingest sub-workflow re-indexes the note for the RAG chatbot.
+6. **Send a text message** confirms to the user, then the ingest sub-workflow rebuilds the vector index so the new note is searchable by the RAG chatbot.
 
 ## Results
 
@@ -31,7 +31,7 @@ n8n 2.39.8, Google Gemini API (vision and audio), Telegram Bot API, community no
 
 ## Import
 
-1. Download `second-brain-intake.json`.
+1. Download `second-brain.json`.
 2. Install the community node **Telegram (Poll)** from Settings -> Community nodes.
 3. In n8n: Workflows -> Create Workflow -> **...** -> Import from File.
 4. Add two credentials: a Telegram Bot token (type _Telegram Bot Token_) and a Header Auth credential named `x-goog-api-key` holding your Gemini key.
